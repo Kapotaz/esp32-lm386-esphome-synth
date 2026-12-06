@@ -77,7 +77,64 @@ By driving two independent hardware PWM timers (`GPIO 25` for Lead and `GPIO 26`
 
 ## Setup & Flashing
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/kapotaz/esp32-lm386-esphome-synth.git
-cd esp32-lm386-esphome-synth/esphome
+### Prerequisites
+- **Hardware:** An ESP32-D DevKit connected via a **data-capable** USB cable (charge-only cables will not detect the board).
+- **USB Drivers (Windows/macOS):** Install the **CP210x** or **CH340** USB-to-UART driver if your computer does not assign a COM/serial port to the ESP32.
+- **Software (pick one):**
+  - **ESPHome CLI:** Python 3.10+ with ESPHome installed (`pip install esphome`).
+  - **Home Assistant:** The official **ESPHome Device Builder** add-on.
+
+---
+
+### Option A: Flash via ESPHome CLI (Recommended for Local Setup)
+
+#### 1. Clone the Repository
+
+    git clone https://github.com/Kapotaz/esp32-lm386-esphome-synth.git
+    cd esp32-lm386-esphome-synth/esphome
+
+#### 2. Configure Your Secrets
+Copy the example secrets file:
+
+    cp secrets.yaml.example secrets.yaml
+
+Generate a 32-byte base64 encryption key (Linux/macOS/Git Bash):
+
+    openssl rand -base64 32
+
+Open `secrets.yaml` and fill in your details:
+
+    wifi_ssid: "YOUR_WIFI_SSID"
+    wifi_password: "YOUR_WIFI_PASSWORD"
+    api_encryption_key: "PASTE_YOUR_32_BYTE_BASE64_KEY"
+    fallback_ap_password: "YOUR_FALLBACK_PASSWORD"
+
+#### 3. Compile and Flash
+Connect the ESP32 via USB and run:
+
+    esphome run esp32d-audio.yaml
+
+Select your USB serial port when prompted.
+- **Linux users:** If you get a permission error on `/dev/ttyUSB0`, add your user to the `dialout` group (`sudo usermod -aG dialout $USER`) and log back in.
+- **Stuck on `Connecting...`?** Hold the **`BOOT`** button on the ESP32 until flashing starts, then release it.
+
+---
+
+### Option B: Flash via Home Assistant (ESPHome Dashboard)
+
+1. Open the **ESPHome** dashboard in Home Assistant and click **+ New Device → Continue**.
+2. Name it `esp32d`, select **ESP32**, and click **Skip** when asked to install immediately.
+3. Click **Edit** on the new device, replace its contents with [`esphome/esp32d-audio.yaml`](esphome/esp32d-audio.yaml), and make sure your **Secrets** (top-right corner of the ESPHome dashboard) include `wifi_ssid`, `wifi_password`, `api_encryption_key`, and `fallback_ap_password`.
+4. Click **Save → Install** and choose **Plug into this computer** (Web Serial) or **Plug into the computer running ESPHome Dashboard** for the first flash. Future updates can be done wirelessly (OTA).
+
+---
+
+### 4. Access the Web UI & Home Assistant
+- **Standalone Web UI:** Check the ESPHome logs for the device's IP address and open `http://<esp32-ip>` (or `http://esp32d.local`) in your browser.
+- **Home Assistant:** Once connected to Wi-Fi, Home Assistant will auto-discover **Esp32D** under **Settings → Devices & Services**. Click **Configure** and enter your `api_encryption_key`.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
