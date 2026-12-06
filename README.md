@@ -79,5 +79,5 @@ By driving two independent hardware PWM timers (`GPIO 25` for Lead and `GPIO 26`
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/kapotaz/esp32-lm386-esphome-synth.git](https://github.com/kapotaz/esp32-lm386-esphome-synth.git)
+git clone https://github.com/kapotaz/esp32-lm386-esphome-synth.git
 cd esp32-lm386-esphome-synth/esphome
