@@ -10,9 +10,9 @@ By driving two independent hardware PWM timers (`GPIO 25` for Lead and `GPIO 26`
 ![ESPHome Web UI v3](docs/web-ui.png)
 
 ### Breadboard Build
-| Overview | Wiring Close-Up |
+| View 1 | View 2 |
 | :---: | :---: |
-| ![Breadboard Build 1](docs/breadboard-1.jpg) | ![Breadboard Build 2](docs/breadboard-2.jpg) |
+| ![Breadboard Build 1](docs/breadboard-1.png) | ![Breadboard Build 2](docs/breadboard-2.png) |
 
 ---
 
