@@ -31,6 +31,7 @@ By driving two independent hardware PWM timers (`GPIO 25` for Lead and `GPIO 26`
 
 ### KiCad Schematic
 ![KiCad Schematic](docs/schematic.svg)
+*[Open zoomable PDF schematic](docs/schematic.pdf)*
 
 ### Pin-by-Pin Connection Table
 
